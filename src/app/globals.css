@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Subtle animated background — light gradient blobs, no heavy effects */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(99, 102, 241, 0.10), transparent 60%),
+    radial-gradient(50rem 35rem at 90% 10%, rgba(56, 189, 248, 0.10), transparent 60%),
+    radial-gradient(45rem 40rem at 50% 110%, rgba(167, 139, 250, 0.08), transparent 60%);
+}
+
+.bg-scene::before,
+.bg-scene::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.bg-scene::before {
+  width: 26rem;
+  height: 26rem;
+  top: -6rem;
+  left: -6rem;
+  background: rgba(129, 140, 248, 0.18);
+}
+
+.bg-scene::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: -4rem;
+  right: -4rem;
+  background: rgba(125, 211, 252, 0.16);
+  animation-delay: -9s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-scene::before,
+  .bg-scene::after {
+    animation: none;
+  }
+}
